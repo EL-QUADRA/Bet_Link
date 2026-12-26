@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Publish a rental property on BetLink." />
+    <title>Post Property | BetLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/post-property.css" />
+
+    <script src="js/main.js" defer></script>
+    <script src="js/post-property.js" defer></script>
+  </head>
+  <body>
+    <main class="post-page">
+      <div class="container post-layout">
+        <section class="post-intro">
+          <span class="section-label">LIST YOUR PROPERTY</span>
+          <h1 id="post-page-title">Publish a rental listing</h1>
+          <p id="post-page-copy">
+            Share the details of your available rental. Contact information will
+            be taken from your verified BetLink profile.
+          </p>
+        </section>
+
+        <div id="post-access-state" class="post-card" hidden>
+          <h2 id="post-access-title">Account required</h2>
+          <p id="post-access-message"></p>
+          <a href="account.html" class="btn btn-primary" id="post-access-link"
+            >Go to account</a
+          >
+        </div>
+
+        <div id="post-success-state" class="post-card" hidden>
+          <h2>Listing published</h2>
+          <p id="post-success-message">
+            Your property is now visible to rental seekers.
+          </p>
+          <div class="post-success-actions">
+            <a href="#" class="btn btn-primary" id="view-published-listing"
+              >View listing</a
+            >
+            <a href="account.html#listings" class="btn btn-outline"
+              >Go to My Listings</a
+            >
+          </div>
+        </div>
+
+        <form id="property-form" class="post-card" hidden>
+          <div id="post-message" class="alert" hidden role="alert"></div>
+
+          <div class="form-group">
+            <label for="property-title" class="form-label"
+              >Property title</label
+            >
+            <input
+              type="text"
+              id="property-title"
+              class="form-input"
+              maxlength="150"
+              required
+              placeholder="e.g. Bright two-bedroom apartment"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="property-description" class="form-label"
+              >Description</label
+            >
+            <textarea
+              id="property-description"
+              class="form-textarea"
+              required
+              placeholder="Describe the space, nearby amenities, and rental terms."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="property-location" class="form-label">Location</label>
+              <input
+                type="text"
+                id="property-location"
+                class="form-input"
+                maxlength="150"
+                required
+                placeholder="City or neighborhood"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="property-type" class="form-label"
+                >Property type</label
+              >
+              <select id="property-type" class="form-select" required>
+                <option value="">Select a type</option>
+                <option value="Apartment">Apartment</option>
+                <option value="House">House</option>
+                <option value="Villa">Villa</option>
+                <option value="Studio">Studio</option>
+                <option value="Room">Room</option>
+                <option value="Condominium">Condominium</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="property-price" class="form-label"
+                >Monthly rent (ETB)</label
+              >
+              <input
+                type="number"
+                id="property-price"
+                class="form-input"
+                min="0"
+                step="200"
+                required
+                placeholder="e.g. 15000"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="property-bedrooms" class="form-label">Bedrooms</label>
+              <input
+                type="number"
+                id="property-bedrooms"
+                class="form-input"
+                min="0"
+                max="255"
+                step="1"
+                required
+                placeholder="e.g. 2"
+              />
+            </div>
+          </div>
+
+          <div class="contact-summary" id="contact-summary">
+            <h2>Contact details from your profile</h2>
+            <p id="contact-summary-text">
+              These details will be shown to interested renters.
+            </p>
+          </div>
+
+          <div class="form-group" id="create-image-group">
+            <label for="property-images" class="form-label"
+              >Property images</label
+            >
+            <input
+              type="file"
+              id="property-images"
+              class="form-input"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              multiple
+            />
+            <span class="form-hint">
+              Upload 1 to 10 images. JPG, PNG, or WebP only. Each image must be
+              5 MB or smaller.
+            </span>
+            <div class="image-preview-list" id="image-preview-list"></div>
+          </div>
+
+          <div class="existing-images" id="existing-images-panel" hidden>
+            <h2>Current images</h2>
+            <p class="form-hint">
+              A listing must keep at least one image. You can add more below.
+            </p>
+            <div class="existing-image-list" id="existing-image-list"></div>
+
+            <div class="form-group">
+              <label for="additional-images" class="form-label"
+                >Add more images</label
+              >
+              <input
+                type="file"
+                id="additional-images"
+                class="form-input"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                multiple
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-full"
+            id="property-submit"
+          >
+            Publish listing
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

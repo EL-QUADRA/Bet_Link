@@ -939,3 +939,4 @@ function escapeAccountText(value) {
 document.addEventListener("DOMContentLoaded", () => {
     checkExistingSession();
 });
+

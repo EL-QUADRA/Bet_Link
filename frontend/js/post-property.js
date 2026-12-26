@@ -408,3 +408,4 @@ function escapePostText(value) {
         return characters[character];
     });
 }
+

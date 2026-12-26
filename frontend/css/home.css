@@ -1,0 +1,755 @@
+/* ==============================
+   BETLINK HOMEPAGE
+============================== */
+
+/* HERO */
+
+.hero-section {
+    position: relative;
+    min-height: 780px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 150px 24px 100px;
+    background:
+    url("../assets/images/hero-forest-house.png")    
+    center 55% / cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(12, 35, 28, 0.88) 0%,
+        rgba(12, 35, 28, 0.67) 48%,
+        rgba(12, 35, 28, 0.35) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.hero-text {
+    max-width: 690px;
+    margin-bottom: 55px;
+    color: white;
+}
+
+.hero-eyebrow,
+.section-eyebrow,
+.search-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--color-gold);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.hero-text h1 {
+    max-width: 680px;
+    margin-bottom: 22px;
+    color: white;
+    font-size: clamp(2.4rem, 3.5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.hero-text h1 span {
+    display: block;
+    color: #D5E2D6;
+}
+
+.hero-text p {
+    max-width: 530px;
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.hero-explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero-explore-link span {
+    color: var(--color-gold);
+    font-size: 1.4rem;
+    transition: transform var(--transition-fast);
+}
+
+.hero-explore-link:hover span {
+    transform: translateX(5px);
+}
+
+/* SEARCH PANEL */
+
+.mobile-search-pill {
+    display: none;
+}
+
+.hero-search {
+    width: 100%;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: var(--radius-xl);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.20);
+}
+
+.search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.search-heading .search-eyebrow {
+    margin-bottom: 6px;
+    font-size: 0.68rem;
+}
+
+.search-heading h2 {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 1.35rem;
+}
+
+.search-icon {
+    color: var(--color-sage);
+    font-size: 2.5rem;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1.15fr 1fr 1fr 0.85fr auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.search-field {
+    min-width: 0;
+}
+
+.search-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--color-text);
+    font-size: var(--font-xs);
+    font-weight: 600;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-xs);
+    transition: border-color var(--transition-fast);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    border-color: var(--color-primary);
+}
+
+.search-button {
+    height: 48px;
+    padding: 0 19px;
+    white-space: nowrap;
+}
+
+.search-rent-error {
+    grid-column: 1 / -1;
+    margin: -4px 0 0;
+    color: var(--color-error);
+    font-size: var(--font-xs);
+    line-height: 1.5;
+}
+
+.search-field input.is-invalid {
+    border-color: var(--color-error);
+}
+
+.search-button span {
+    margin-left: 8px;
+}
+
+/* SCROLL INDICATOR */
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: var(--font-xs);
+}
+
+.hero-scroll-indicator span {
+    width: 20px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 20px;
+    position: relative;
+}
+
+.hero-scroll-indicator span::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    width: 2px;
+    height: 6px;
+    border-radius: 2px;
+    background: white;
+}
+
+/* GENERAL SECTIONS */
+
+.section-padding {
+    padding: 100px 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 42px;
+}
+
+.section-heading .section-eyebrow,
+.about-content .section-eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    line-height: 1.2;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-size: var(--font-sm);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.section-link span {
+    color: var(--color-gold);
+    font-size: 1.3rem;
+}
+
+/* PROPERTY CARDS */
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.property-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.property-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.property-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.property-card-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #DCE6DD, #AFC5B3);
+}
+
+.property-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.property-card:hover .property-card-image img {
+    transform: scale(1.05);
+}
+
+.property-card-type {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--color-primary);
+    font-size: var(--font-xs);
+    font-weight: 700;
+}
+
+.property-card-content {
+    padding: 22px;
+}
+
+.property-card-title {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.property-card-price {
+    margin-bottom: 9px;
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.property-card-price span {
+    color: var(--color-text-secondary);
+    font-size: var(--font-xs);
+    font-weight: 500;
+}
+
+.property-card-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.property-card-location span {
+    color: var(--color-gold);
+}
+
+.property-card-bedrooms {
+    margin: 8px 0 0;
+    color: var(--color-primary);
+    font-size: var(--font-xs);
+    font-weight: 600;
+}
+
+.latest-bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
+}
+
+.properties-loading,
+.properties-empty,
+.properties-error {
+    grid-column: 1 / -1;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.properties-empty h3,
+.properties-error h3 {
+    margin: 0;
+    color: var(--color-primary);
+}
+
+.properties-empty p,
+.properties-error p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.loading-spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid var(--color-sage);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: betlink-spin 0.8s linear infinite;
+}
+
+@keyframes betlink-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    background: var(--color-background);
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-visual {
+    position: relative;
+    min-height: 480px;
+}
+
+.about-image-main {
+    position: absolute;
+    inset: 0 45px 35px 0;
+    border-radius: var(--radius-xl);
+    background:
+        url("../assets/images/hero-forest-house.png")
+        center / cover no-repeat;
+    box-shadow: var(--shadow-md);
+}
+
+.about-image-card {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 300px;
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    background: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.about-card-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--color-background);
+    color: var(--color-primary);
+    font-size: 1.8rem;
+}
+
+.about-image-card strong {
+    color: var(--color-primary);
+    font-size: var(--font-sm);
+}
+
+.about-image-card p {
+    margin: 5px 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-xs);
+    line-height: 1.5;
+}
+
+.about-content h2 {
+    margin-bottom: 20px;
+}
+
+.about-content > p {
+    margin-bottom: 30px;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.about-feature {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.feature-number {
+    color: var(--color-gold);
+    font-size: var(--font-sm);
+    font-weight: 800;
+}
+
+.about-feature h3 {
+    margin: 0 0 6px;
+    color: var(--color-primary);
+    font-size: var(--font-md);
+}
+
+.about-feature p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.about-button {
+    margin-top: 12px;
+}
+
+/* OWNER CTA */
+
+.owner-cta-section {
+    padding: 75px 24px;
+    background:
+        linear-gradient(rgba(16, 47, 40, 0.94), rgba(16, 47, 40, 0.94)),
+        url("../assets/images/hero-forest-house.png")
+        center / cover;
+}
+
+.owner-cta-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.owner-cta-content .section-eyebrow {
+    margin-bottom: 12px;
+}
+
+.owner-cta-content h2 {
+    max-width: 650px;
+    margin-bottom: 12px;
+    color: white;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+.owner-cta-content p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+}
+
+.btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 15px 24px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: white;
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.btn-light:hover {
+    transform: translateY(-2px);
+    background: var(--color-background);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .search-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .property-grid {
+        gap: 18px;
+    }
+
+    .about-layout {
+        gap: 45px;
+    }
+}
+
+@media (max-width: 760px) {
+    .hero-section {
+        min-height: auto;
+        padding: 140px 18px 85px;
+        background-position: 60% center;
+    }
+
+    .hero-text {
+        margin-bottom: 38px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(2.1rem, 7vw, 3rem);
+        letter-spacing: -1.2px;
+        line-height: 1.12;
+    }
+
+    .hero-text p {
+        font-size: var(--font-sm);
+    }
+
+    .mobile-search-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 52px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: var(--radius-pill);
+        background: #FFFFFF;
+        color: var(--color-primary);
+        font-size: var(--font-sm);
+        font-weight: 600;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+
+    .mobile-search-pill-icon {
+        color: var(--color-gold);
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+    .hero-search {
+        display: none;
+        margin-top: 12px;
+        padding: 18px 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .hero-search.is-open {
+        display: block;
+    }
+
+    .search-heading {
+        margin-bottom: 16px;
+    }
+
+    .search-heading h2 {
+        font-size: 1.1rem;
+    }
+
+    .search-icon {
+        font-size: 1.8rem;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .search-field:first-child,
+    .search-button {
+        grid-column: auto;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .hero-scroll-indicator {
+        display: none;
+    }
+
+    .section-padding {
+        padding: 70px 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+
+    .property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .property-card-image {
+        height: 190px;
+    }
+
+    .property-card-content {
+        padding: 16px;
+    }
+
+    .property-card-price {
+        font-size: 1.1rem;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-visual {
+        min-height: 370px;
+    }
+
+    .owner-cta-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .property-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .property-card-image {
+        height: 230px;
+    }
+
+    .about-visual {
+        min-height: 300px;
+    }
+
+    .about-image-main {
+        inset: 0 25px 25px 0;
+    }
+
+    .about-image-card {
+        max-width: 250px;
+        padding: 15px;
+    }
+}

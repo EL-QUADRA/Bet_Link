@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore available rental properties on BetLink.">
+    <title>Explore Properties | BetLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/explore.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/explore.js" defer></script>
+</head>
+
+<body>
+    <main class="explore-page">
+        <section class="explore-header">
+            <div class="container">
+                <span class="section-label">FIND YOUR NEXT HOME</span>
+                <h1>Explore rentals</h1>
+                <p>Filter available properties and connect directly with owners.</p>
+            </div>
+        </section>
+
+        <section class="explore-content-section">
+            <div class="container">
+                <div class="explore-toolbar">
+                    <div>
+                        <h2>Available properties</h2>
+                        <p id="results-count">Loading listings...</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline mobile-filter-button"
+                        id="mobile-filter-button"
+                        aria-expanded="false"
+                        aria-controls="filter-sidebar"
+                    >
+                        Filters
+                    </button>
+                </div>
+
+                <div class="explore-layout">
+                    <aside class="filter-sidebar" id="filter-sidebar">
+                        <div class="filter-heading">
+                            <h3>Filters</h3>
+                            <button type="button" id="clear-filters">Clear all</button>
+                        </div>
+
+                        <form id="property-filter-form" novalidate>
+                            <div class="filter-group">
+                                <label for="filter-location">Location</label>
+                                <select id="filter-location">
+                                    <option value="">All Locations</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="filter-property-type">Property type</label>
+                                <select id="filter-property-type">
+                                    <option value="">All types</option>
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="House">House</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="Studio">Studio</option>
+                                    <option value="Room">Room</option>
+                                    <option value="Condominium">Condominium</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label>Monthly rent (ETB)</label>
+                                <div class="price-inputs">
+                                    <input
+                                        type="number"
+                                        id="filter-min-price"
+                                        placeholder="Min"
+                                        min="0"
+                                        step="200"
+                                    >
+                                    <input
+                                        type="number"
+                                        id="filter-max-price"
+                                        placeholder="Max"
+                                        min="0"
+                                        step="200"
+                                        aria-describedby="filterRentError"
+                                    >
+                                </div>
+                                <p id="filterRentError" class="filter-rent-error" role="alert" hidden></p>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="filter-bedrooms">Bedrooms</label>
+                                <select id="filter-bedrooms">
+                                    <option value="">Any number</option>
+                                    <option value="1">1 bedroom</option>
+                                    <option value="2">2 bedrooms</option>
+                                    <option value="3">3 bedrooms</option>
+                                    <option value="4">4 bedrooms</option>
+                                    <option value="5">5 or more bedrooms</option>
+                                </select>
+                                <span class="filter-hint">1–4 match that exact count. 5 or more includes larger homes.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary apply-filters-button">
+                                Apply filters
+                            </button>
+                        </form>
+                    </aside>
+
+                    <div class="explore-results">
+                        <div class="results-topbar">
+                            <p id="results-description">Newest available listings</p>
+
+                            <label for="sort-properties">
+                                Sort
+                                <select id="sort-properties">
+                                    <option value="newest">Newest first</option>
+                                    <option value="oldest">Oldest first</option>
+                                    <option value="price-asc">Price: low to high</option>
+                                    <option value="price-desc">Price: high to low</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="property-grid" id="property-grid">
+                            <div class="loading-message" id="properties-loading">
+                                Loading properties...
+                            </div>
+                        </div>
+
+                        <div class="empty-state" id="empty-state" hidden>
+                            <h3>No properties found</h3>
+                            <p>Try changing or clearing your filters to see more rentals.</p>
+                            <button type="button" class="btn btn-outline" id="empty-clear-filters">
+                                Clear filters
+                            </button>
+                        </div>
+
+                        <div class="error-state" id="error-state" hidden>
+                            <h3>Something went wrong</h3>
+                            <p>We couldn't load the properties. Please try again.</p>
+                            <button type="button" class="btn btn-primary" id="retry-properties">
+                                Try again
+                            </button>
+                        </div>
+
+                        <nav class="pagination" id="pagination" aria-label="Property pages"></nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+</body>
+</html>

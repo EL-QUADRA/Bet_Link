@@ -1,0 +1,117 @@
+/* ========================================
+   BETLINK - GLOBAL BASE STYLES
+======================================== */
+
+/* Reset default browser spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Main document styling */
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-md);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Paragraphs */
+p {
+    color: var(--color-text-secondary);
+}
+
+/* Links */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Images */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Form elements inherit the website typography */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* Lists */
+ul,
+ol {
+    list-style: none;
+}
+
+/* Shared content container */
+.container {
+    width: min(100% - 48px, var(--container-width));
+    margin-inline: auto;
+}
+
+/* Prevent content from overflowing */
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+/* Honor the hidden attribute even when a class sets display */
+[hidden] {
+    display: none !important;
+}
+
+/* Consistent keyboard focus visibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+/* Text selection */
+::selection {
+    background-color: var(--color-sage);
+    color: var(--color-primary-dark);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 32px, var(--container-width));
+    }
+}

@@ -1,0 +1,66 @@
+/* ========================================
+   BETLINK - SHARED DESIGN VARIABLES
+======================================== */
+
+:root {
+
+    /* Brand Colors */
+    --color-primary: #173F35;
+    --color-primary-dark: #102F28;
+    --color-primary-light: #28594C;
+
+    /* Background Colors */
+    --color-background: #F5F2E9;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F8F7F2;
+
+    /* Supporting Colors */
+    --color-sage: #C5D5C6;
+    --color-gold: #C69B55;
+
+    /* Text Colors */
+    --color-text: #202923;
+    --color-text-secondary: #69756D;
+    --color-text-light: #FFFFFF;
+
+    /* Status Colors */
+    --color-success: #287A50;
+    --color-error: #C74747;
+    --color-warning: #D69A36;
+
+    /* Borders */
+    --color-border: #E3E7E1;
+
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+
+    /* Font Sizes */
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-md: 1rem;
+    --font-lg: 1.125rem;
+    --font-xl: 1.5rem;
+    --font-2xl: 2rem;
+    --font-3xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(23, 63, 53, 0.06);
+    --shadow-md: 0 8px 24px rgba(23, 63, 53, 0.10);
+    --shadow-lg: 0 16px 40px rgba(23, 63, 53, 0.14);
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+
+    /* Layout */
+    --container-width: 1200px;
+    --navbar-height: 76px;
+
+}

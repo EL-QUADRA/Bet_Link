@@ -1,0 +1,795 @@
+/* ========================================
+   BETLINK - AUTHENTICATION PAGE
+======================================== */
+
+/* Main page */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    background-color: var(--color-background);
+}
+
+body.delete-account-modal-open {
+    overflow: hidden;
+}
+
+/* Main two-column layout */
+.auth-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Left brand panel */
+.auth-visual {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    min-height: 650px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 55px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(198, 155, 85, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    color: var(--color-text-light);
+}
+
+/* Decorative circles */
+.auth-visual::before,
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-visual::before {
+    width: 420px;
+    height: 420px;
+    right: -170px;
+    top: 12%;
+}
+
+.auth-visual::after {
+    width: 300px;
+    height: 300px;
+    right: -110px;
+    top: 24%;
+}
+
+/* Brand */
+.auth-brand {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.auth-brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background-color: var(--color-gold);
+    color: var(--color-primary-dark);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* Brand message */
+.auth-visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin-block: 60px;
+}
+
+.auth-visual-content h1 {
+    color: var(--color-text-light);
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.auth-visual-content p {
+    max-width: 410px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: var(--font-lg);
+    line-height: 1.8;
+}
+
+/* Small decorative label */
+.auth-visual-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: var(--radius-pill);
+    color: var(--color-sage);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Bottom text */
+.auth-visual-footer {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: var(--font-xs);
+}
+
+/* Right authentication area */
+.auth-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 35px;
+    background-color: var(--color-background);
+}
+
+/* Form card */
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px;
+    border: 1px solid rgba(23, 63, 53, 0.06);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+
+/* Form heading */
+.auth-heading {
+    margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    font-size: var(--font-2xl);
+    letter-spacing: -0.7px;
+}
+
+.auth-heading p {
+    font-size: var(--font-sm);
+    line-height: 1.7;
+}
+
+/* Login and signup tabs */
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 30px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-soft);
+}
+
+.auth-tab {
+    padding: 12px;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    transition: var(--transition-normal);
+}
+
+.auth-tab.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Authentication forms */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+/* Password input wrapper */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-input {
+    padding-right: 55px;
+}
+
+/* Password visibility button */
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    padding: 5px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-xs);
+    font-weight: 600;
+}
+
+.password-toggle:hover {
+    color: var(--color-primary);
+}
+
+/* Forgot password link */
+.auth-forgot {
+    display: block;
+    margin-top: -8px;
+    margin-bottom: 22px;
+    color: var(--color-primary);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    text-align: right;
+}
+
+.auth-forgot:hover {
+    color: var(--color-gold);
+}
+
+/* Main submit button */
+.auth-submit {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 5px;
+}
+
+/* Switching between login and signup */
+.auth-switch {
+    margin-top: 25px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    text-align: center;
+}
+
+.auth-switch button {
+    padding: 0;
+    background: transparent;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.auth-switch button:hover {
+    color: var(--color-gold);
+}
+
+/* Form messages */
+.auth-message {
+    margin-bottom: 20px;
+}
+
+/* Email verification section */
+.verification-section {
+    text-align: center;
+}
+
+.verification-section h2 {
+    margin-bottom: 12px;
+}
+
+.verification-section p {
+    margin-bottom: 22px;
+    font-size: var(--font-sm);
+    line-height: 1.7;
+}
+
+.otp-input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-soft);
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    text-align: center;
+}
+
+.otp-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.resend-code {
+    margin-top: 18px;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+/* Responsive tablet layout */
+@media (max-width: 900px) {
+    .auth-layout {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .auth-visual {
+        padding: 35px;
+    }
+
+    .auth-form-section {
+        padding: 35px 25px;
+    }
+
+    .auth-card {
+        padding: 32px;
+    }
+
+    .auth-visual-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Responsive mobile layout */
+@media (max-width: 650px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 260px;
+        padding: 25px;
+        position: relative;
+        top: auto;
+        align-self: stretch;
+        height: auto;
+        min-height: 260px;
+    }
+
+    .auth-brand {
+        font-size: 1.25rem;
+    }
+
+    .auth-visual-content {
+        margin-block: 35px 20px;
+    }
+
+    .auth-visual-content h1 {
+        font-size: 2rem;
+        margin-bottom: 12px;
+    }
+
+    .auth-visual-content p {
+        font-size: var(--font-sm);
+    }
+
+    .auth-visual-footer {
+        display: none;
+    }
+
+    .auth-form-section {
+        padding: 30px 18px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+        border-radius: var(--radius-lg);
+    }
+
+    .auth-heading h2 {
+        font-size: 1.7rem;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+    .auth-card {
+        padding: 24px 18px;
+    }
+
+    .auth-visual {
+        min-height: 230px;
+    }
+}
+
+
+/* ========================================
+   BETLINK - ACCOUNT DASHBOARD
+======================================== */
+
+.account-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 10px 0 22px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+}
+
+.account-profile-avatar {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.account-profile-header h3 {
+    margin-bottom: 5px;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+}
+
+.account-profile-header p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-xs);
+    overflow-wrap: anywhere;
+}
+
+.account-verification-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    color: var(--color-success);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-success);
+}
+
+.account-panel {
+    margin-bottom: 25px;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.account-panel h3 {
+    margin-bottom: 7px;
+    color: var(--color-primary);
+    font-size: 1.1rem;
+}
+
+.account-panel-description {
+    margin-bottom: 22px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.account-panel .form-group {
+    margin-bottom: 17px;
+}
+
+.account-danger-zone {
+    margin: 8px 0 22px;
+    padding: 20px;
+    border: 1px solid rgba(199, 71, 71, 0.28);
+    border-radius: var(--radius-lg);
+    background: #FDF6F6;
+}
+
+.account-danger-zone h3 {
+    margin-bottom: 7px;
+    color: var(--color-error);
+    font-size: 1.05rem;
+}
+
+.account-danger-zone p {
+    margin-bottom: 16px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.account-delete-account {
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.account-delete-account:hover {
+    background: var(--color-error);
+    color: white;
+}
+
+.delete-account-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(16, 47, 40, 0.55);
+}
+
+.delete-account-modal[hidden] {
+    display: none;
+}
+
+.delete-account-dialog {
+    width: min(100%, 460px);
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.delete-account-dialog h3 {
+    margin-bottom: 10px;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.delete-account-dialog p {
+    margin-bottom: 18px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.delete-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.account-delete-confirm {
+    background: var(--color-error);
+    color: white;
+}
+
+.account-delete-confirm:hover {
+    background: #A93838;
+}
+
+.account-logout {
+    margin-top: 5px;
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.account-logout:hover {
+    background: var(--color-error);
+    color: white;
+}
+
+.account-home-link {
+    display: block;
+    margin-top: 20px;
+    color: var(--color-primary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    text-align: center;
+}
+
+.account-home-link:hover {
+    color: var(--color-gold);
+}
+
+.auth-card.dashboard-mode {
+    max-width: 920px;
+}
+
+.account-dashboard-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.account-dashboard-nav a {
+    color: var(--color-primary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.account-dashboard-nav a:hover {
+    color: var(--color-gold);
+}
+
+.account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 22px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-soft);
+}
+
+.account-tab {
+    padding: 11px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.account-tab.active {
+    background: var(--color-primary);
+    color: white;
+}
+
+.listings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.listings-header h3 {
+    margin-bottom: 4px;
+    color: var(--color-primary);
+}
+
+.listings-header p,
+.listings-status {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.listings-status {
+    padding: 28px 16px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.listings-status p {
+    margin-bottom: 14px;
+}
+
+.listings-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.listing-card {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+}
+
+.listing-card-image {
+    overflow: hidden;
+    height: 110px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #DCE6DD, #AFC5B3);
+}
+
+.listing-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.listing-card h4 {
+    margin-bottom: 4px;
+    color: var(--color-primary);
+    font-size: 1rem;
+}
+
+.listing-meta {
+    margin-bottom: 10px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-xs);
+}
+
+.listing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.listing-actions .btn,
+.listing-actions button {
+    padding: 8px 12px;
+    font-size: var(--font-xs);
+}
+
+.listing-status-available {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.listing-status-rented {
+    color: var(--color-warning);
+    font-weight: 700;
+}
+
+#account-dashboard .auth-heading {
+    margin-bottom: 22px;
+}
+
+#account-dashboard .auth-visual-tag {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+    #account-dashboard .account-panel {
+        padding: 20px 16px;
+    }
+
+    .account-profile-header {
+        padding: 14px;
+    }
+
+    .listings-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .listing-card {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-card-image {
+        height: 160px;
+    }
+
+    .account-danger-zone,
+    .delete-account-dialog {
+        padding: 18px 16px;
+    }
+
+    .delete-account-actions {
+        flex-direction: column-reverse;
+    }
+
+    .delete-account-actions .btn {
+        width: 100%;
+    }
+}

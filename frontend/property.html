@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View rental property details on BetLink.">
+    <title>Property Details | BetLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/property.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/property.js" defer></script>
+</head>
+<body>
+    <main class="property-page">
+        <div class="container">
+            <a href="explore.html" class="property-back-link">← Back to explore</a>
+
+            <div id="property-loading" class="property-status">
+                <div class="loading-spinner"></div>
+                <p>Loading property details...</p>
+            </div>
+
+            <div id="property-error" class="property-status" hidden>
+                <h1>Property unavailable</h1>
+                <p id="property-error-message">This listing could not be loaded.</p>
+                <div class="property-status-actions">
+                    <button type="button" class="btn btn-primary" id="retry-property">Try again</button>
+                    <a href="explore.html" class="btn btn-outline">Browse properties</a>
+                </div>
+            </div>
+
+            <article id="property-details" hidden>
+                <div class="property-gallery">
+                    <div class="property-main-image">
+                        <img id="property-main-image" alt="">
+                    </div>
+                    <div class="property-thumbnails" id="property-thumbnails"></div>
+                </div>
+
+                <div class="property-layout">
+                    <section class="property-main">
+                        <span class="property-type-badge" id="property-type"></span>
+                        <h1 id="property-title"></h1>
+                        <p class="property-location" id="property-location"></p>
+
+                        <div class="property-facts">
+                            <div>
+                                <span>Monthly rent</span>
+                                <strong id="property-price"></strong>
+                            </div>
+                            <div>
+                                <span>Bedrooms</span>
+                                <strong id="property-bedrooms"></strong>
+                            </div>
+                            <div>
+                                <span>Listed</span>
+                                <strong id="property-date"></strong>
+                            </div>
+                        </div>
+
+                        <div class="property-description">
+                            <h2>About this property</h2>
+                            <p id="property-description"></p>
+                        </div>
+                    </section>
+
+                    <aside class="property-contact" id="property-contact">
+                        <h2>Contact the owner</h2>
+                        <p class="property-owner-name" id="owner-name"></p>
+
+                        <div class="contact-actions" id="public-contact-actions">
+                            <a href="#" class="btn btn-primary" id="owner-phone-link">Call owner</a>
+                            <a href="#" class="btn btn-outline" id="owner-telegram-link" target="_blank" rel="noopener noreferrer">
+                                Message on Telegram
+                            </a>
+                        </div>
+
+                        <div class="owner-listing-note" id="owner-listing-note" hidden>
+                            <p>This is your listing. Manage it from My Listings.</p>
+                            <a href="account.html#listings" class="btn btn-primary">Go to My Listings</a>
+                        </div>
+                    </aside>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+</body>
+</html>

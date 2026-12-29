@@ -73,7 +73,17 @@ router.get("/test", (req, res) => {
 // CREATE A NEW PROPERTY
 // ==========================================
 
-router.post("/", requireAuth, requireVerifiedEmail, (req, res, next) => {
+function rejectAdminOwnerAction(req, res, next) {
+    if (req.session.user && req.session.user.isAdmin) {
+        return res.status(403).json({
+            message: "Use the admin dashboard to manage listings."
+        });
+    }
+
+    next();
+}
+
+router.post("/", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, (req, res, next) => {
     upload.array("images", 10)(req, res, (error) => {
         if (error instanceof multer.MulterError) {
             return res.status(400).json({
@@ -209,7 +219,7 @@ router.post("/", requireAuth, requireVerifiedEmail, (req, res, next) => {
 // UPDATE AN EXISTING PROPERTY
 // ==========================================
 
-router.put("/:id", requireAuth, requireVerifiedEmail, async (req, res) => {
+router.put("/:id", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res) => {
     try {
         const propertyId = Number(req.params.id);
 
@@ -440,7 +450,7 @@ router.get("/", async (req, res) => {
 // GET MY LISTINGS
 // ==========================================
 
-router.get("/my-listings", requireAuth, requireVerifiedEmail, async (req, res) => {
+router.get("/my-listings", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res) => {
     try {
         const userId = req.session.user.id;
 
@@ -484,7 +494,7 @@ router.get("/my-listings", requireAuth, requireVerifiedEmail, async (req, res) =
 // ADD IMAGES TO AN EXISTING PROPERTY
 // ==========================================
 
-router.post("/:id/images", requireAuth, requireVerifiedEmail, async (req, res, next) => {
+router.post("/:id/images", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res, next) => {
     const propertyId = Number(req.params.id);
 
     if (!Number.isInteger(propertyId) || propertyId < 1) {
@@ -611,7 +621,7 @@ router.post("/:id/images", requireAuth, requireVerifiedEmail, async (req, res, n
 // DELETE ONE IMAGE FROM A PROPERTY
 // ==========================================
 
-router.delete("/:id/images/:imageId", requireAuth, requireVerifiedEmail, async (req, res) => {
+router.delete("/:id/images/:imageId", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res) => {
     const propertyId = Number(req.params.id);
     const imageId = Number(req.params.imageId);
     const userId = req.session.user.id;
@@ -716,7 +726,7 @@ router.delete("/:id/images/:imageId", requireAuth, requireVerifiedEmail, async (
 // DELETE AN ENTIRE PROPERTY LISTING
 // ==========================================
 
-router.delete("/:id", requireAuth, requireVerifiedEmail, async (req, res) => {
+router.delete("/:id", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res) => {
     const connection = await pool.getConnection();
 
     try {
@@ -803,7 +813,7 @@ router.delete("/:id", requireAuth, requireVerifiedEmail, async (req, res) => {
 // CHANGE PROPERTY AVAILABILITY STATUS
 // ==========================================
 
-router.patch("/:id/status", requireAuth, requireVerifiedEmail, async (req, res) => {
+router.patch("/:id/status", requireAuth, requireVerifiedEmail, rejectAdminOwnerAction, async (req, res) => {
     try {
         const propertyId = Number(req.params.id);
         const userId = req.session.user.id;

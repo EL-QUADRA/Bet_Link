@@ -15,6 +15,7 @@ The project is a local-first full-stack app: a static frontend served by an Expr
 - Property details page with image gallery and owner contact actions
 - Account registration, login, and logout
 - Email verification with a six-digit code and code resend
+- Forgot password with an emailed six-digit reset code and code resend
 - Account dashboard for profile editing, password change, and account deletion
 - Property posting for verified users
 - My Listings for editing, deleting, adding or removing images, and marking a listing available or rented
@@ -99,6 +100,7 @@ Import the canonical schema. This creates the `betlink` database and all require
 
 - `users`
 - `email_verification_otps`
+- `password_reset_otps`
 - `properties`
 - `property_images`
 - `sessions`
@@ -174,6 +176,8 @@ Then edit `backend/.env`. Never commit this file.
 | `EMAIL_PORT` | SMTP port. Current mailer uses `secure: true`, so use `465` with Gmail. |
 | `EMAIL_USER` | SMTP username / from address. |
 | `EMAIL_APP_PASSWORD` | SMTP password or Gmail App Password. |
+| `ADMIN_EMAIL` | Admin login email. This account is not stored in the users table. |
+| `ADMIN_PASSWORD_HASH` | bcrypt hash of the admin password. |
 
 Generate a session secret with:
 

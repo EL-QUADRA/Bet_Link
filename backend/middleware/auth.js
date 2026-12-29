@@ -21,6 +21,10 @@ async function requireVerifiedEmail(req, res, next) {
             });
         }
 
+        if (req.session.user.isAdmin) {
+            return next();
+        }
+
         const [users] = await pool.execute(
             "SELECT email_verified FROM users WHERE id = ?",
             [req.session.user.id]

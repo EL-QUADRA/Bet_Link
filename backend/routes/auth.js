@@ -9,6 +9,64 @@ const { sendEmail } = require("../config/email");
 
 const requireAuth = require("../middleware/auth");
 const requireVerifiedEmail = requireAuth.requireVerifiedEmail;
+const {
+    isValidPhone,
+    normalizePhone,
+    normalizeTelegram,
+    isValidTelegram,
+    telegramStorageValue,
+    telegramLookupValue
+} = require("../utils/contacts");
+
+function isAdminLogin(email, password) {
+    const adminEmail = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+    const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
+
+    return Boolean(
+        adminEmail &&
+        adminPasswordHash &&
+        email === adminEmail &&
+        password
+    );
+}
+
+async function findPhoneOwner(phone, excludeUserId = null) {
+    const normalizedPhone = normalizePhone(phone);
+    const localPhone = normalizedPhone.startsWith("+251")
+        ? `0${normalizedPhone.slice(4)}`
+        : normalizedPhone;
+
+    const [rows] = await pool.execute(
+        `SELECT id
+         FROM users
+         WHERE (phone = ? OR phone = ? OR REPLACE(phone, ' ', '') = ?)
+           AND (? IS NULL OR id <> ?)
+         LIMIT 1`,
+        [normalizedPhone, localPhone, normalizedPhone, excludeUserId, excludeUserId]
+    );
+
+    return rows[0] || null;
+}
+
+async function findTelegramOwner(telegram, excludeUserId = null) {
+    const lookup = telegramLookupValue(telegram);
+
+    if (!lookup) {
+        return null;
+    }
+
+    const [rows] = await pool.execute(
+        `SELECT id
+         FROM users
+         WHERE telegram_username IS NOT NULL
+           AND LOWER(REPLACE(telegram_username, '@', '')) = ?
+           AND (? IS NULL OR id <> ?)
+         LIMIT 1`,
+        [lookup, excludeUserId, excludeUserId]
+    );
+
+    return rows[0] || null;
+}
 
 const router = express.Router();
 
@@ -62,6 +120,68 @@ If you did not create a BetLink account, you can ignore this email.`;
     return await sendEmail(email, subject, text, html);
 }
 
+function hashOtp(otp) {
+    return crypto
+        .createHmac("sha256", process.env.SESSION_SECRET)
+        .update(otp)
+        .digest("hex");
+}
+
+async function createAndSendPasswordResetCode(userId, email) {
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    const otpHash = hashOtp(otp);
+
+    await pool.execute(
+        `INSERT INTO password_reset_otps
+            (user_id, otp_hash, expires_at, attempts, created_at)
+         VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 5 MINUTE), 0, NOW())
+         ON DUPLICATE KEY UPDATE
+            otp_hash = VALUES(otp_hash),
+            expires_at = DATE_ADD(NOW(), INTERVAL 5 MINUTE),
+            attempts = 0,
+            created_at = NOW()`,
+        [userId, otpHash]
+    );
+
+    const subject = "Reset your BetLink password";
+
+    const text = `You requested a BetLink password reset.
+
+Your password reset code is: ${otp}
+
+This code expires in 5 minutes.
+
+If you did not request a password reset, you can ignore this email.`;
+
+    const html = `
+        <div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
+            <h2 style="color: #173F35;">Reset your BetLink password</h2>
+            <p>Use the code below to reset your password.</p>
+            <h1 style="letter-spacing: 8px; color: #173F35;">${otp}</h1>
+            <p>This code expires in <strong>5 minutes</strong>.</p>
+            <p>If you did not request a password reset, you can ignore this email.</p>
+        </div>
+    `;
+
+    return await sendEmail(email, subject, text, html);
+}
+
+async function getPasswordResetCooldown(userId) {
+    const [previousCodes] = await pool.execute(
+        `SELECT TIMESTAMPDIFF(SECOND, created_at, NOW()) AS seconds_since_created
+         FROM password_reset_otps
+         WHERE user_id = ?`,
+        [userId]
+    );
+
+    if (previousCodes.length === 0) {
+        return 0;
+    }
+
+    const secondsPassed = Number(previousCodes[0].seconds_since_created);
+    return secondsPassed < 60 ? 60 - secondsPassed : 0;
+}
+
 // ==========================================
 // USER REGISTRATION
 // ==========================================
@@ -89,6 +209,26 @@ router.post("/register", async (req, res) => {
         }
 
         const normalizedEmail = email.trim().toLowerCase();
+        const normalizedPhone = normalizePhone(phone);
+        const cleanedTelegram = normalizeTelegram(telegram_username);
+
+        if (normalizedEmail === String(process.env.ADMIN_EMAIL || "").trim().toLowerCase()) {
+            return res.status(409).json({
+                message: "An account with this email already exists."
+            });
+        }
+
+        if (!isValidPhone(phone)) {
+            return res.status(400).json({
+                message: "Phone number must start with +251, followed by 9 or 7, then 8 digits."
+            });
+        }
+
+        if (cleanedTelegram && !isValidTelegram(cleanedTelegram)) {
+            return res.status(400).json({
+                message: "Telegram username must start with @ and contain 5 to 20 letters, numbers, or underscores."
+            });
+        }
 
         const [existingUsers] = await pool.execute(
             "SELECT id FROM users WHERE email = ?",
@@ -101,6 +241,18 @@ router.post("/register", async (req, res) => {
             });
         }
 
+        if (await findPhoneOwner(normalizedPhone)) {
+            return res.status(409).json({
+                message: "An account exists with this number."
+            });
+        }
+
+        if (cleanedTelegram && await findTelegramOwner(cleanedTelegram)) {
+            return res.status(409).json({
+                message: "An account exists with this telegram username."
+            });
+        }
+
         const passwordHash = await bcrypt.hash(password, 12);
 
         const [result] = await pool.execute(
@@ -110,10 +262,8 @@ router.post("/register", async (req, res) => {
             [
                 full_name.trim(),
                 normalizedEmail,
-                phone.trim(),
-                typeof telegram_username === "string" && telegram_username.trim()
-                    ? telegram_username.trim().replace(/^@/, "")
-                    : null,
+                normalizedPhone,
+                telegramStorageValue(cleanedTelegram),
                 passwordHash
             ]
         );
@@ -404,8 +554,277 @@ router.post("/resend-verification", async (req, res) => {
 });
 
 // ==========================================
+// FORGOT PASSWORD
+// ==========================================
+
+router.post("/forgot-password", async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Email address is required."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const genericMessage = "If an account exists for that email, a reset code has been sent.";
+
+        if (normalizedEmail === String(process.env.ADMIN_EMAIL || "").trim().toLowerCase()) {
+            return res.json({ message: genericMessage });
+        }
+
+        const [users] = await pool.execute(
+            "SELECT id FROM users WHERE email = ?",
+            [normalizedEmail]
+        );
+
+        if (users.length === 0) {
+            return res.json({ message: genericMessage });
+        }
+
+        const user = users[0];
+        const retryAfterSeconds = await getPasswordResetCooldown(user.id);
+
+        if (retryAfterSeconds > 0) {
+            return res.status(429).json({
+                message: "Please wait before requesting another code.",
+                retryAfterSeconds
+            });
+        }
+
+        try {
+            await createAndSendPasswordResetCode(user.id, normalizedEmail);
+            return res.json({ message: genericMessage });
+        } catch (emailError) {
+            console.error("Password reset email error:", emailError.message);
+
+            await pool.execute(
+                "DELETE FROM password_reset_otps WHERE user_id = ?",
+                [user.id]
+            );
+
+            return res.status(500).json({
+                message: "Could not send the password reset email. Please try again."
+            });
+        }
+    } catch (error) {
+        console.error("Forgot password error:", error.message);
+        res.status(500).json({
+            message: "Something went wrong while requesting a password reset."
+        });
+    }
+});
+
+// ==========================================
+// RESEND PASSWORD RESET CODE
+// ==========================================
+
+router.post("/resend-reset-code", async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Email address is required."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const genericMessage = "If an account exists for that email, a new reset code has been sent.";
+
+        if (normalizedEmail === String(process.env.ADMIN_EMAIL || "").trim().toLowerCase()) {
+            return res.json({ message: genericMessage });
+        }
+
+        const [users] = await pool.execute(
+            "SELECT id FROM users WHERE email = ?",
+            [normalizedEmail]
+        );
+
+        if (users.length === 0) {
+            return res.json({ message: genericMessage });
+        }
+
+        const user = users[0];
+        const retryAfterSeconds = await getPasswordResetCooldown(user.id);
+
+        if (retryAfterSeconds > 0) {
+            return res.status(429).json({
+                message: "Please wait before requesting another code.",
+                retryAfterSeconds
+            });
+        }
+
+        try {
+            await createAndSendPasswordResetCode(user.id, normalizedEmail);
+            return res.json({
+                message: "A new password reset code has been sent to your email."
+            });
+        } catch (emailError) {
+            console.error("Resend password reset email error:", emailError.message);
+
+            await pool.execute(
+                "DELETE FROM password_reset_otps WHERE user_id = ?",
+                [user.id]
+            );
+
+            return res.status(500).json({
+                message: "Could not send the password reset email. Please try again."
+            });
+        }
+    } catch (error) {
+        console.error("Resend password reset error:", error.message);
+        res.status(500).json({
+            message: "Something went wrong while requesting a new reset code."
+        });
+    }
+});
+
+// ==========================================
+// RESET PASSWORD
+// ==========================================
+
+router.post("/reset-password", async (req, res) => {
+    try {
+        const { email, otp, new_password: newPassword, confirm_password: confirmPassword } = req.body;
+
+        if (!email || !otp || !newPassword || !confirmPassword) {
+            return res.status(400).json({
+                message: "Email, reset code, and new password are required."
+            });
+        }
+
+        if (!/^\d{6}$/.test(String(otp).trim())) {
+            return res.status(400).json({
+                message: "Please enter a valid six-digit reset code."
+            });
+        }
+
+        if (String(newPassword).length < 8) {
+            return res.status(400).json({
+                message: "Password must contain at least 8 characters."
+            });
+        }
+
+        if (newPassword !== confirmPassword) {
+            return res.status(400).json({
+                message: "The new password and confirmation do not match."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        const [users] = await pool.execute(
+            "SELECT id FROM users WHERE email = ?",
+            [normalizedEmail]
+        );
+
+        if (users.length === 0) {
+            return res.status(400).json({
+                message: "Invalid reset code."
+            });
+        }
+
+        const user = users[0];
+        const [codes] = await pool.execute(
+            `SELECT
+                otp_hash,
+                attempts,
+                expires_at > NOW() AS is_valid
+             FROM password_reset_otps
+             WHERE user_id = ?`,
+            [user.id]
+        );
+
+        if (codes.length === 0) {
+            return res.status(400).json({
+                message: "No active reset code. Please request a new one."
+            });
+        }
+
+        const codeRecord = codes[0];
+
+        if (!codeRecord.is_valid) {
+            await pool.execute(
+                "DELETE FROM password_reset_otps WHERE user_id = ?",
+                [user.id]
+            );
+
+            return res.status(400).json({
+                message: "Your reset code has expired. Please request a new one."
+            });
+        }
+
+        if (codeRecord.attempts >= 5) {
+            await pool.execute(
+                "DELETE FROM password_reset_otps WHERE user_id = ?",
+                [user.id]
+            );
+
+            return res.status(429).json({
+                message: "Too many incorrect attempts. Please request a new code."
+            });
+        }
+
+        const submittedHash = hashOtp(String(otp).trim());
+        const storedBuffer = Buffer.from(codeRecord.otp_hash, "hex");
+        const submittedBuffer = Buffer.from(submittedHash, "hex");
+        const codeMatches =
+            storedBuffer.length === submittedBuffer.length &&
+            crypto.timingSafeEqual(storedBuffer, submittedBuffer);
+
+        if (!codeMatches) {
+            const newAttempts = codeRecord.attempts + 1;
+
+            await pool.execute(
+                "UPDATE password_reset_otps SET attempts = ? WHERE user_id = ?",
+                [newAttempts, user.id]
+            );
+
+            if (newAttempts >= 5) {
+                await pool.execute(
+                    "DELETE FROM password_reset_otps WHERE user_id = ?",
+                    [user.id]
+                );
+
+                return res.status(429).json({
+                    message: "Too many incorrect attempts. Please request a new code."
+                });
+            }
+
+            return res.status(400).json({
+                message: "Incorrect reset code.",
+                attemptsRemaining: 5 - newAttempts
+            });
+        }
+
+        const passwordHash = await bcrypt.hash(String(newPassword), 12);
+
+        await pool.execute(
+            "UPDATE users SET password_hash = ? WHERE id = ?",
+            [passwordHash, user.id]
+        );
+
+        await pool.execute(
+            "DELETE FROM password_reset_otps WHERE user_id = ?",
+            [user.id]
+        );
+
+        res.json({
+            message: "Your password has been reset successfully. Please log in."
+        });
+    } catch (error) {
+        console.error("Reset password error:", error.message);
+        res.status(500).json({
+            message: "Something went wrong while resetting your password."
+        });
+    }
+});
+
+// ==========================================
 // USER LOGIN
 // ==========================================
+
 
 router.post("/login", async (req, res) => {
     try {
@@ -417,9 +836,38 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (isAdminLogin(normalizedEmail, password)) {
+            const passwordMatch = await bcrypt.compare(
+                password,
+                process.env.ADMIN_PASSWORD_HASH
+            );
+
+            if (!passwordMatch) {
+                return res.status(401).json({
+                    message: "Invalid email or password."
+                });
+            }
+
+            req.session.user = {
+                id: null,
+                full_name: "BetLink Admin",
+                email: normalizedEmail,
+                isAdmin: true
+            };
+
+            return res.json({
+                message: "Login successful.",
+                user: req.session.user,
+                emailVerified: true,
+                isAdmin: true
+            });
+        }
+
         const [users] = await pool.execute(
             "SELECT * FROM users WHERE email = ?",
-            [email.trim().toLowerCase()]
+            [normalizedEmail]
         );
 
         if (users.length === 0) {
@@ -468,6 +916,12 @@ router.post("/login", async (req, res) => {
 
 router.put("/profile", requireAuth, requireVerifiedEmail, async (req, res) => {
     try {
+        if (req.session.user.isAdmin) {
+            return res.status(403).json({
+                message: "The admin account is managed from environment settings."
+            });
+        }
+
         const {
             full_name,
             phone,
@@ -498,11 +952,8 @@ router.put("/profile", requireAuth, requireVerifiedEmail, async (req, res) => {
         }
 
         const cleanedName = full_name.trim();
-        const cleanedPhone = phone.trim();
-
-        const cleanedTelegram = telegram_username
-            ? telegram_username.trim().replace(/^@/, "")
-            : null;
+        const cleanedPhone = normalizePhone(phone);
+        const cleanedTelegram = normalizeTelegram(telegram_username);
 
         if (cleanedName.length < 2) {
             return res.status(400).json({
@@ -510,9 +961,27 @@ router.put("/profile", requireAuth, requireVerifiedEmail, async (req, res) => {
             });
         }
 
-        if (cleanedPhone.length < 5) {
+        if (!isValidPhone(phone)) {
             return res.status(400).json({
-                message: "Please provide a valid phone number."
+                message: "Phone number must start with +251, followed by 9 or 7, then 8 digits."
+            });
+        }
+
+        if (cleanedTelegram && !isValidTelegram(cleanedTelegram)) {
+            return res.status(400).json({
+                message: "Telegram username must start with @ and contain 5 to 20 letters, numbers, or underscores."
+            });
+        }
+
+        if (await findPhoneOwner(cleanedPhone, req.session.user.id)) {
+            return res.status(409).json({
+                message: "An account exists with this number."
+            });
+        }
+
+        if (cleanedTelegram && await findTelegramOwner(cleanedTelegram, req.session.user.id)) {
+            return res.status(409).json({
+                message: "An account exists with this telegram username."
             });
         }
 
@@ -526,7 +995,7 @@ router.put("/profile", requireAuth, requireVerifiedEmail, async (req, res) => {
             [
                 cleanedName,
                 cleanedPhone,
-                cleanedTelegram,
+                telegramStorageValue(cleanedTelegram),
                 req.session.user.id
             ]
         );
@@ -566,6 +1035,12 @@ router.put("/profile", requireAuth, requireVerifiedEmail, async (req, res) => {
 // Change the logged-in user's password
 router.put("/change-password", requireAuth, requireVerifiedEmail, async (req, res) => {
     try {
+        if (req.session.user.isAdmin) {
+            return res.status(403).json({
+                message: "The admin password is managed from environment settings."
+            });
+        }
+
         const { current_password, new_password, confirm_password } = req.body;
 
         // Check that all fields are provided
@@ -661,6 +1136,20 @@ router.get("/me", async (req, res) => {
         if (!req.session.user) {
             return res.status(401).json({
                 message: "You must be logged in."
+            });
+        }
+
+        if (req.session.user.isAdmin) {
+            return res.json({
+                user: {
+                    id: null,
+                    full_name: "BetLink Admin",
+                    email: req.session.user.email,
+                    phone: null,
+                    telegram_username: null,
+                    email_verified: 1,
+                    isAdmin: true
+                }
             });
         }
 
@@ -784,6 +1273,12 @@ function clearDeletedAccountSession(req, res, payload) {
 }
 
 router.delete("/account", requireAuth, requireVerifiedEmail, async (req, res) => {
+    if (req.session.user.isAdmin) {
+        return res.status(403).json({
+            message: "The admin account cannot be deleted from the user dashboard."
+        });
+    }
+
     const { current_password: currentPassword } = req.body || {};
     const userId = req.session.user.id;
 

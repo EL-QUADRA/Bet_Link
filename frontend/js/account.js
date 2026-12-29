@@ -14,6 +14,8 @@ const accountDashboard = document.getElementById("account-dashboard");
 const loginSection = document.getElementById("login-section");
 const signupSection = document.getElementById("signup-section");
 const verificationSection = document.getElementById("verification-section");
+const forgotPasswordSection = document.getElementById("forgot-password-section");
+const resetPasswordSection = document.getElementById("reset-password-section");
 
 const loginTab = document.getElementById("login-tab");
 const signupTab = document.getElementById("signup-tab");
@@ -21,10 +23,13 @@ const signupTab = document.getElementById("signup-tab");
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
 const verificationForm = document.getElementById("verification-form");
+const forgotPasswordForm = document.getElementById("forgot-password-form");
+const resetPasswordForm = document.getElementById("reset-password-form");
 
 const profileForm = document.getElementById("profile-form");
 const passwordForm = document.getElementById("password-form");
 const resendCodeButton = document.getElementById("resend-code");
+const resendResetCodeButton = document.getElementById("resend-reset-code");
 
 
 // ========================================
@@ -49,6 +54,20 @@ function hideMessage(elementId) {
 function setButtonLoading(button, loading, originalText) {
     button.disabled = loading;
     button.textContent = loading ? "Please wait..." : originalText;
+}
+
+function getSignupPhone() {
+    let digits = document.getElementById("signup-phone").value.replace(/\D/g, "");
+
+    if (digits.startsWith("251")) {
+        digits = digits.slice(3);
+    }
+
+    if (digits.startsWith("0")) {
+        digits = digits.slice(1);
+    }
+
+    return `+251${digits}`;
 }
 
 async function sendAuthRequest(endpoint, data, method = "POST") {
@@ -83,6 +102,8 @@ function showAuthForm(formName) {
     loginSection.hidden = formName !== "login";
     signupSection.hidden = formName !== "signup";
     verificationSection.hidden = true;
+    forgotPasswordSection.hidden = formName !== "forgot";
+    resetPasswordSection.hidden = formName !== "reset";
 
     loginTab.classList.toggle("active", formName === "login");
     signupTab.classList.toggle("active", formName === "signup");
@@ -93,6 +114,8 @@ function showAuthForm(formName) {
     hideMessage("login-message");
     hideMessage("signup-message");
     hideMessage("verification-message");
+    hideMessage("forgot-password-message");
+    hideMessage("reset-password-message");
 }
 
 async function ensureAuthenticatedSession() {
@@ -126,6 +149,8 @@ function showVerification(email, message, type = "info") {
     loginSection.hidden = true;
     signupSection.hidden = true;
     verificationSection.hidden = false;
+    forgotPasswordSection.hidden = true;
+    resetPasswordSection.hidden = true;
 
     hideMessage("login-message");
     hideMessage("signup-message");
@@ -152,6 +177,11 @@ async function checkExistingSession() {
         }
 
         const user = result.data.user;
+
+        if (user.isAdmin) {
+            window.location.href = "admin.html";
+            return;
+        }
 
         if (!user.email_verified) {
             authenticationView.hidden = false;
@@ -205,7 +235,9 @@ function displayUserProfile(user) {
     document.getElementById("profile-email").value = user.email || "";
     document.getElementById("profile-phone").value = user.phone || "";
     document.getElementById("profile-telegram").value =
-        user.telegram_username || "";
+        user.telegram_username
+            ? `@${String(user.telegram_username).replace(/^@/, "")}`
+            : "";
 
     const verificationStatus = document.getElementById(
         "account-verification-status"
@@ -230,6 +262,20 @@ document.getElementById("show-signup").addEventListener("click", () => {
 });
 
 document.getElementById("show-login").addEventListener("click", () => {
+    showAuthForm("login");
+});
+
+document.getElementById("show-forgot-password").addEventListener("click", () => {
+    const loginEmail = document.getElementById("login-email").value.trim();
+    document.getElementById("forgot-email").value = loginEmail;
+    showAuthForm("forgot");
+});
+
+document.getElementById("forgot-back-login").addEventListener("click", () => {
+    showAuthForm("login");
+});
+
+document.getElementById("reset-back-login").addEventListener("click", () => {
     showAuthForm("login");
 });
 
@@ -268,7 +314,7 @@ signupForm.addEventListener("submit", async event => {
 
     const fullName = document.getElementById("signup-name").value.trim();
     const email = document.getElementById("signup-email").value.trim();
-    const phone = document.getElementById("signup-phone").value.trim();
+    const phone = getSignupPhone();
     const telegram = document.getElementById("signup-telegram").value.trim();
 
     const password = document.getElementById("signup-password").value;
@@ -372,6 +418,11 @@ loginForm.addEventListener("submit", async event => {
 
         currentEmail = email;
         pendingPassword = password;
+
+        if (result.data.isAdmin) {
+            window.location.href = "admin.html";
+            return;
+        }
 
         if (!result.data.emailVerified) {
             showVerification(
@@ -495,6 +546,151 @@ resendCodeButton.addEventListener("click", async () => {
     } finally {
         resendCodeButton.disabled = false;
         resendCodeButton.textContent = originalText;
+    }
+});
+
+
+// ========================================
+// FORGOT PASSWORD
+// ========================================
+
+forgotPasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = forgotPasswordForm.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+    const email = document.getElementById("forgot-email").value.trim();
+
+    hideMessage("forgot-password-message");
+    setButtonLoading(button, true, originalText);
+
+    try {
+        const result = await sendAuthRequest("forgot-password", { email });
+
+        if (!result.success) {
+            const retrySeconds = result.data.retryAfterSeconds;
+            let message = result.data.message || "Could not send a reset code.";
+
+            if (retrySeconds) {
+                message += ` Please wait ${retrySeconds} seconds.`;
+            }
+
+            showMessage("forgot-password-message", message);
+            return;
+        }
+
+        currentEmail = email;
+        showAuthForm("reset");
+        showMessage(
+            "reset-password-message",
+            result.data.message || "If an account exists for that email, a reset code has been sent.",
+            "success"
+        );
+        document.getElementById("reset-code").value = "";
+        document.getElementById("reset-password").value = "";
+        document.getElementById("reset-confirm-password").value = "";
+    } catch (error) {
+        console.error("Forgot password error:", error);
+        showMessage("forgot-password-message", "Unable to connect to the server. Please try again.");
+    } finally {
+        setButtonLoading(button, false, originalText);
+    }
+});
+
+resetPasswordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = resetPasswordForm.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+    const otp = document.getElementById("reset-code").value.trim();
+    const newPassword = document.getElementById("reset-password").value;
+    const confirmPassword = document.getElementById("reset-confirm-password").value;
+
+    hideMessage("reset-password-message");
+
+    if (!/^\d{6}$/.test(otp)) {
+        showMessage("reset-password-message", "Please enter a valid six-digit reset code.");
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        showMessage("reset-password-message", "Your password must contain at least 8 characters.");
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        showMessage("reset-password-message", "Your passwords do not match.");
+        return;
+    }
+
+    setButtonLoading(button, true, originalText);
+
+    try {
+        const result = await sendAuthRequest("reset-password", {
+            email: currentEmail,
+            otp,
+            new_password: newPassword,
+            confirm_password: confirmPassword
+        });
+
+        if (!result.success) {
+            const attemptsRemaining = result.data.attemptsRemaining;
+            const message = result.data.message || "Password reset failed.";
+
+            showMessage(
+                "reset-password-message",
+                Number.isInteger(attemptsRemaining)
+                    ? `${message} ${attemptsRemaining} attempt${attemptsRemaining === 1 ? "" : "s"} remaining.`
+                    : message
+            );
+            return;
+        }
+
+        showAuthForm("login");
+        document.getElementById("login-email").value = currentEmail;
+        showMessage(
+            "login-message",
+            result.data.message || "Your password has been reset successfully. Please log in.",
+            "success"
+        );
+    } catch (error) {
+        console.error("Reset password error:", error);
+        showMessage("reset-password-message", "Unable to connect to the server. Please try again.");
+    } finally {
+        setButtonLoading(button, false, originalText);
+    }
+});
+
+resendResetCodeButton.addEventListener("click", async () => {
+    const originalText = resendResetCodeButton.textContent;
+
+    resendResetCodeButton.disabled = true;
+    resendResetCodeButton.textContent = "Sending...";
+
+    try {
+        const result = await sendAuthRequest("resend-reset-code", {
+            email: currentEmail
+        });
+
+        if (!result.success) {
+            const retrySeconds = result.data.retryAfterSeconds;
+            let message = result.data.message || "Could not resend the reset code.";
+
+            if (retrySeconds) {
+                message += ` Please wait ${retrySeconds} seconds.`;
+            }
+
+            showMessage("reset-password-message", message);
+            return;
+        }
+
+        showMessage("reset-password-message", result.data.message, "success");
+    } catch (error) {
+        console.error("Resend reset code error:", error);
+        showMessage("reset-password-message", "Unable to connect to the server. Please try again.");
+    } finally {
+        resendResetCodeButton.disabled = false;
+        resendResetCodeButton.textContent = originalText;
     }
 });
 

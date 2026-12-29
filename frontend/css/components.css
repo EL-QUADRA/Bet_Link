@@ -310,6 +310,14 @@
     white-space: nowrap;
 }
 
+.navbar-post-short {
+    display: none;
+}
+
+.navbar-link-post {
+    display: none;
+}
+
 .account-dropdown {
     position: relative;
 }
@@ -456,18 +464,23 @@ body.page-inner .site-footer {
     }
 
     .navbar {
+        position: relative;
         min-height: 62px;
-        padding: 10px 16px;
-        gap: 12px;
+        padding: 10px 12px;
+        gap: 8px;
     }
 
     .navbar-brand {
+        flex-shrink: 0;
         font-size: 1.2rem;
     }
 
     .navbar-menu-toggle {
         display: flex;
         order: 3;
+        flex: 0 0 40px;
+        width: 40px;
+        min-width: 40px;
     }
 
     .navbar-links {
@@ -502,19 +515,39 @@ body.page-inner .site-footer {
 
     .navbar-actions {
         margin-left: auto;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .navbar-login {
+        padding: 9px 14px;
     }
 
     .navbar-post {
-        padding: 9px 13px;
+        padding: 9px 12px;
         font-size: var(--font-xs);
     }
 
-    .account-name {
+    .navbar-post-full {
+        display: none;
+    }
+
+    .navbar-post-short {
+        display: inline;
+    }
+
+    .navbar-link-post {
+        display: block;
+    }
+
+    .account-name,
+    .dropdown-arrow {
         display: none;
     }
 
     .account-dropdown-toggle {
-        padding-right: 5px;
+        padding: 4px;
+        gap: 0;
     }
 }
 

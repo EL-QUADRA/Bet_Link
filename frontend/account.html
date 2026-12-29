@@ -1,658 +1,571 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Account | BetLink</title>
-    <meta
-      name="description"
-      content="Manage your BetLink account and profile."
-    />
+    <meta name="description" content="Manage your BetLink account and profile.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/account.css" />
-  </head>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
 
-  <body class="auth-page">
-    <main class="auth-layout">
-      <section class="auth-visual">
+<body class="auth-page">
+
+<main class="auth-layout">
+
+    <section class="auth-visual">
         <a href="index.html" class="auth-brand">
-          <span class="auth-brand-mark">B</span>
-          <span>BetLink</span>
+            <span class="auth-brand-mark">B</span>
+            <span>BetLink</span>
         </a>
 
         <div class="auth-visual-content">
-          <span class="auth-visual-tag">Your next home starts here</span>
-          <h1>Find a place to call home.</h1>
-          <p>
-            Discover rental properties, connect directly with property owners,
-            and make your next move with confidence.
-          </p>
+            <span class="auth-visual-tag">Your next home starts here</span>
+            <h1>Find a place to call home.</h1>
+            <p>
+                Discover rental properties, connect directly with property owners,
+                and make your next move with confidence.
+            </p>
         </div>
 
         <div class="auth-visual-footer">
-          © 2026 BetLink. All rights reserved.
+            © 2026 BetLink. All rights reserved.
         </div>
-      </section>
+    </section>
 
-      <section class="auth-form-section">
+
+    <section class="auth-form-section">
+
         <div class="auth-card">
-          <!-- LOGIN AND SIGNUP -->
-          <div id="authentication-view">
-            <div class="auth-tabs" role="tablist" aria-label="Account access">
-              <button
-                type="button"
-                class="auth-tab active"
-                id="login-tab"
-                role="tab"
-                aria-selected="true"
-              >
-                Login
-              </button>
 
-              <button
-                type="button"
-                class="auth-tab"
-                id="signup-tab"
-                role="tab"
-                aria-selected="false"
-              >
-                Sign Up
-              </button>
-            </div>
+            <!-- LOGIN AND SIGNUP -->
+            <div id="authentication-view">
 
-            <!-- LOGIN -->
-            <div id="login-section">
-              <div class="auth-heading">
-                <h2>Welcome back</h2>
-                <p>Enter your details to access your BetLink account.</p>
-              </div>
-
-              <div
-                id="login-message"
-                class="auth-message"
-                role="alert"
-                aria-live="polite"
-                hidden
-              ></div>
-
-              <form id="login-form" class="auth-form">
-                <div class="form-group">
-                  <label for="login-email" class="form-label">
-                    Email address
-                  </label>
-
-                  <input
-                    type="email"
-                    id="login-email"
-                    class="form-input"
-                    autocomplete="email"
-                    placeholder="Enter your email address"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="login-password" class="form-label">
-                    Password
-                  </label>
-
-                  <div class="password-wrapper">
-                    <input
-                      type="password"
-                      id="login-password"
-                      class="form-input"
-                      autocomplete="current-password"
-                      placeholder="Enter your password"
-                      required
-                    />
-
-                    <button
-                      type="button"
-                      class="password-toggle"
-                      data-password-toggle="login-password"
-                    >
-                      Show
+                <div class="auth-tabs" role="tablist" aria-label="Account access">
+                    <button type="button" class="auth-tab active"
+                        id="login-tab" role="tab" aria-selected="true">
+                        Login
                     </button>
-                  </div>
-                </div>
 
-                <button type="submit" class="btn btn-primary auth-submit">
-                  Login to BetLink
-                </button>
-              </form>
-
-              <p class="auth-switch">
-                Don't have an account?
-                <button type="button" id="show-signup">Create one</button>
-              </p>
-            </div>
-
-            <!-- SIGNUP -->
-            <div id="signup-section" hidden>
-              <div class="auth-heading">
-                <h2>Create your account</h2>
-                <p>Join BetLink and get started with your next rental.</p>
-              </div>
-
-              <div
-                id="signup-message"
-                class="auth-message"
-                role="alert"
-                aria-live="polite"
-                hidden
-              ></div>
-
-              <form id="signup-form" class="auth-form">
-                <div class="form-group">
-                  <label for="signup-name" class="form-label">Full name</label>
-                  <input
-                    type="text"
-                    id="signup-name"
-                    class="form-input"
-                    autocomplete="name"
-                    minlength="2"
-                    maxlength="100"
-                    placeholder="Enter your full name"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="signup-email" class="form-label"
-                    >Email address</label
-                  >
-                  <input
-                    type="email"
-                    id="signup-email"
-                    class="form-input"
-                    autocomplete="email"
-                    placeholder="Enter your email"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="signup-phone" class="form-label"
-                    >Phone number</label
-                  >
-                  <input
-                    type="tel"
-                    id="signup-phone"
-                    class="form-input"
-                    autocomplete="tel"
-                    placeholder="Enter your phone number"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="signup-telegram" class="form-label">
-                    Telegram username
-                  </label>
-                  <input
-                    type="text"
-                    id="signup-telegram"
-                    class="form-input"
-                    placeholder="e.g. @yourusername"
-                  />
-                  <span class="form-hint">
-                    Optional. You can add or update this later.
-                  </span>
-                </div>
-
-                <div class="form-group">
-                  <label for="signup-password" class="form-label"
-                    >Password</label
-                  >
-                  <div class="password-wrapper">
-                    <input
-                      type="password"
-                      id="signup-password"
-                      class="form-input"
-                      minlength="8"
-                      autocomplete="new-password"
-                      placeholder="Create a password"
-                      required
-                    />
-                    <button
-                      type="button"
-                      class="password-toggle"
-                      data-password-toggle="signup-password"
-                    >
-                      Show
+                    <button type="button" class="auth-tab"
+                        id="signup-tab" role="tab" aria-selected="false">
+                        Sign Up
                     </button>
-                  </div>
-                  <span class="form-hint">Use at least 8 characters.</span>
                 </div>
 
-                <div class="form-group">
-                  <label for="signup-confirm-password" class="form-label">
-                    Confirm password
-                  </label>
-                  <div class="password-wrapper">
-                    <input
-                      type="password"
-                      id="signup-confirm-password"
-                      class="form-input"
-                      autocomplete="new-password"
-                      placeholder="Enter your password again"
-                      required
-                    />
-                    <button
-                      type="button"
-                      class="password-toggle"
-                      data-password-toggle="signup-confirm-password"
-                    >
-                      Show
+                <!-- LOGIN -->
+                <div id="login-section">
+
+                    <div class="auth-heading">
+                        <h2>Welcome back</h2>
+                        <p>Enter your details to access your BetLink account.</p>
+                    </div>
+
+                    <div id="login-message" class="auth-message"
+                        role="alert" aria-live="polite" hidden></div>
+
+                    <form id="login-form" class="auth-form">
+
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">
+                                Email address
+                            </label>
+
+                            <input type="email" id="login-email"
+                                class="form-input" autocomplete="email"
+                                placeholder="Enter your email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">
+                                Password
+                            </label>
+
+                            <div class="password-wrapper">
+                                <input type="password" id="login-password"
+                                    class="form-input" autocomplete="current-password"
+                                    placeholder="Enter your password" required>
+
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="login-password">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="auth-forgot" id="show-forgot-password">
+                            Forgot password?
+                        </button>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Login to BetLink
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <button type="button" id="show-signup">Create one</button>
+                    </p>
+                </div>
+
+
+                <!-- SIGNUP -->
+                <div id="signup-section" hidden>
+
+                    <div class="auth-heading">
+                        <h2>Create your account</h2>
+                        <p>Join BetLink and get started with your next rental.</p>
+                    </div>
+
+                    <div id="signup-message" class="auth-message"
+                        role="alert" aria-live="polite" hidden></div>
+
+                    <form id="signup-form" class="auth-form">
+
+                        <div class="form-group">
+                            <label for="signup-name" class="form-label">Full name</label>
+                            <input type="text" id="signup-name" class="form-input"
+                                autocomplete="name" minlength="2" maxlength="100"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email" class="form-label">Email address</label>
+                            <input type="email" id="signup-email" class="form-input"
+                                autocomplete="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-phone" class="form-label">Phone number</label>
+                            <div class="phone-input">
+                                <label class="phone-prefix" for="signup-phone">+251</label>
+                                <input type="tel" id="signup-phone" class="form-input"
+                                    autocomplete="tel-national" placeholder="9XXXXXXXX"
+                                    inputmode="numeric" maxlength="12" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-telegram" class="form-label">
+                                Telegram username
+                            </label>
+                            <input type="text" id="signup-telegram" class="form-input"
+                                placeholder="e.g. @yourusername">
+                            <span class="form-hint">
+                                Optional. Must start with @ and use 5 to 20 letters, numbers, or underscores.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password" class="form-label">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signup-password"
+                                    class="form-input" minlength="8"
+                                    autocomplete="new-password"
+                                    placeholder="Create a password" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="signup-password">Show</button>
+                            </div>
+                            <span class="form-hint">Use at least 8 characters.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-confirm-password" class="form-label">
+                                Confirm password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signup-confirm-password"
+                                    class="form-input" autocomplete="new-password"
+                                    placeholder="Enter your password again" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="signup-confirm-password">
+                                    Show
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <button type="button" id="show-login">Login</button>
+                    </p>
+                </div>
+
+
+                <!-- EMAIL VERIFICATION -->
+                <div id="verification-section" hidden>
+
+                    <div class="auth-heading verification-section">
+                        <h2>Verify your email</h2>
+                        <p>
+                            We've sent a six-digit verification code to your email address.
+                            Enter the code below to verify your account.
+                        </p>
+                    </div>
+
+                    <div id="verification-message" class="auth-message"
+                        role="alert" aria-live="polite" hidden></div>
+
+                    <form id="verification-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="verification-code" class="form-label">
+                                Verification code
+                            </label>
+
+                            <input type="text" id="verification-code"
+                                class="otp-input" placeholder="000000"
+                                inputmode="numeric" pattern="[0-9]{6}"
+                                maxlength="6" autocomplete="one-time-code" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Verify Email
+                        </button>
+                    </form>
+
+                    <button type="button" id="resend-code" class="resend-code">
+                        Resend verification code
                     </button>
-                  </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary auth-submit">
-                  Create Account
-                </button>
-              </form>
 
-              <p class="auth-switch">
-                Already have an account?
-                <button type="button" id="show-login">Login</button>
-              </p>
-            </div>
+                <!-- FORGOT PASSWORD -->
+                <div id="forgot-password-section" hidden>
 
-            <!-- EMAIL VERIFICATION -->
-            <div id="verification-section" hidden>
-              <div class="auth-heading verification-section">
-                <h2>Verify your email</h2>
-                <p>
-                  We've sent a six-digit verification code to your email
-                  address. Enter the code below to verify your account.
-                </p>
-              </div>
-
-              <div
-                id="verification-message"
-                class="auth-message"
-                role="alert"
-                aria-live="polite"
-                hidden
-              ></div>
-
-              <form id="verification-form" class="auth-form">
-                <div class="form-group">
-                  <label for="verification-code" class="form-label">
-                    Verification code
-                  </label>
-
-                  <input
-                    type="text"
-                    id="verification-code"
-                    class="otp-input"
-                    placeholder="000000"
-                    inputmode="numeric"
-                    pattern="[0-9]{6}"
-                    maxlength="6"
-                    autocomplete="one-time-code"
-                    required
-                  />
-                </div>
-
-                <button type="submit" class="btn btn-primary auth-submit">
-                  Verify Email
-                </button>
-              </form>
-
-              <button type="button" id="resend-code" class="resend-code">
-                Resend verification code
-              </button>
-            </div>
-          </div>
-
-          <!-- LOGGED-IN ACCOUNT DASHBOARD -->
-          <div id="account-dashboard" hidden>
-            <div class="auth-heading">
-              <span class="auth-visual-tag">Account dashboard</span>
-              <h2>My Account</h2>
-              <p>Manage your personal information, security, and listings.</p>
-            </div>
-
-            <div class="account-dashboard-nav">
-              <a href="index.html">Home</a>
-              <a href="explore.html">Explore</a>
-              <a href="post-property.html">Post Property</a>
-            </div>
-
-            <div
-              class="account-tabs"
-              role="tablist"
-              aria-label="Account sections"
-            >
-              <button type="button" class="account-tab active" id="profile-tab">
-                My Account
-              </button>
-              <button type="button" class="account-tab" id="listings-tab">
-                My Listings
-              </button>
-            </div>
-
-            <div
-              id="account-message"
-              class="auth-message"
-              role="alert"
-              aria-live="polite"
-              hidden
-            ></div>
-
-            <div id="profile-view">
-              <div class="account-profile-header">
-                <div class="account-profile-avatar" id="profile-avatar">U</div>
-                <div>
-                  <h3 id="profile-display-name">Your name</h3>
-                  <p id="profile-display-email">your@email.com</p>
-                </div>
-              </div>
-
-              <div
-                class="account-verification-status"
-                id="account-verification-status"
-              >
-                <span class="status-dot"></span>
-                <span>Email verified</span>
-              </div>
-
-              <!-- PROFILE FORM -->
-              <div class="account-panel">
-                <h3>Personal information</h3>
-                <p class="account-panel-description">
-                  Update the contact details connected to your account.
-                </p>
-
-                <form id="profile-form" class="auth-form">
-                  <div class="form-group">
-                    <label for="profile-name" class="form-label"
-                      >Full name</label
-                    >
-                    <input
-                      type="text"
-                      id="profile-name"
-                      class="form-input"
-                      minlength="2"
-                      maxlength="100"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="profile-email" class="form-label"
-                      >Email address</label
-                    >
-                    <input
-                      type="email"
-                      id="profile-email"
-                      class="form-input"
-                      readonly
-                      disabled
-                    />
-                    <span class="form-hint">
-                      Your verified email address cannot be changed here.
-                    </span>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="profile-phone" class="form-label"
-                      >Phone number</label
-                    >
-                    <input
-                      type="tel"
-                      id="profile-phone"
-                      class="form-input"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="profile-telegram" class="form-label">
-                      Telegram username
-                    </label>
-                    <input
-                      type="text"
-                      id="profile-telegram"
-                      class="form-input"
-                      placeholder="e.g. @yourusername"
-                    />
-                  </div>
-
-                  <button type="submit" class="btn btn-primary auth-submit">
-                    Save Changes
-                  </button>
-                </form>
-              </div>
-
-              <!-- CHANGE PASSWORD -->
-              <div class="account-panel">
-                <h3>Change password</h3>
-                <p class="account-panel-description">
-                  Choose a new password to keep your account secure.
-                </p>
-
-                <form id="password-form" class="auth-form">
-                  <div class="form-group">
-                    <label for="current-password" class="form-label">
-                      Current password
-                    </label>
-                    <div class="password-wrapper">
-                      <input
-                        type="password"
-                        id="current-password"
-                        class="form-input"
-                        autocomplete="current-password"
-                        required
-                      />
-                      <button
-                        type="button"
-                        class="password-toggle"
-                        data-password-toggle="current-password"
-                      >
-                        Show
-                      </button>
+                    <div class="auth-heading">
+                        <h2>Forgot password</h2>
+                        <p>Enter your email address and we will send a six-digit reset code.</p>
                     </div>
-                  </div>
 
-                  <div class="form-group">
-                    <label for="new-password" class="form-label"
-                      >New password</label
-                    >
-                    <div class="password-wrapper">
-                      <input
-                        type="password"
-                        id="new-password"
-                        class="form-input"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                      />
-                      <button
-                        type="button"
-                        class="password-toggle"
-                        data-password-toggle="new-password"
-                      >
-                        Show
-                      </button>
-                    </div>
-                  </div>
+                    <div id="forgot-password-message" class="auth-message"
+                        role="alert" aria-live="polite" hidden></div>
 
-                  <div class="form-group">
-                    <label for="confirm-new-password" class="form-label">
-                      Confirm new password
-                    </label>
-                    <div class="password-wrapper">
-                      <input
-                        type="password"
-                        id="confirm-new-password"
-                        class="form-input"
-                        autocomplete="new-password"
-                        required
-                      />
-                      <button
-                        type="button"
-                        class="password-toggle"
-                        data-password-toggle="confirm-new-password"
-                      >
-                        Show
-                      </button>
-                    </div>
-                  </div>
+                    <form id="forgot-password-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="forgot-email" class="form-label">Email address</label>
+                            <input type="email" id="forgot-email" class="form-input"
+                                autocomplete="email" placeholder="Enter your email address" required>
+                        </div>
 
-                  <button type="submit" class="btn btn-primary auth-submit">
-                    Update Password
-                  </button>
-                </form>
-              </div>
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Send reset code
+                        </button>
+                    </form>
 
-              <div class="account-danger-zone">
-                <h3>Danger Zone</h3>
-                <p>
-                  Deleting your account is permanent. Your profile, listings,
-                  and uploaded property images will be removed and cannot be
-                  recovered.
-                </p>
-                <button
-                  type="button"
-                  id="open-delete-account"
-                  class="btn btn-outline btn-full account-delete-account"
-                >
-                  Delete Account
-                </button>
-              </div>
-
-              <button
-                type="button"
-                id="account-logout"
-                class="btn btn-outline btn-full account-logout"
-              >
-                Log Out
-              </button>
-
-              <a href="index.html" class="account-home-link">
-                Return to homepage
-              </a>
-            </div>
-
-            <div id="listings-view" hidden>
-              <div class="listings-header">
-                <div>
-                  <h3>My Listings</h3>
-                  <p id="listings-count">
-                    Manage the properties you have published.
-                  </p>
+                    <p class="auth-switch">
+                        Remembered your password?
+                        <button type="button" id="forgot-back-login">Login</button>
+                    </p>
                 </div>
-                <a href="post-property.html" class="btn btn-primary"
-                  >Post Property</a
-                >
-              </div>
 
-              <div id="listings-loading" class="listings-status">
-                Loading your listings...
-              </div>
-              <div id="listings-empty" class="listings-status" hidden>
-                <p>You have not published any properties yet.</p>
-                <a href="post-property.html" class="btn btn-outline"
-                  >Post your first property</a
-                >
-              </div>
-              <div id="listings-error" class="listings-status" hidden>
-                <p>We couldn't load your listings.</p>
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  id="retry-listings"
-                >
-                  Try again
-                </button>
-              </div>
-              <div id="listings-grid" class="listings-grid"></div>
+
+                <!-- RESET PASSWORD -->
+                <div id="reset-password-section" hidden>
+
+                    <div class="auth-heading verification-section">
+                        <h2>Reset password</h2>
+                        <p>
+                            Enter the six-digit code sent to your email, then choose a new password.
+                        </p>
+                    </div>
+
+                    <div id="reset-password-message" class="auth-message"
+                        role="alert" aria-live="polite" hidden></div>
+
+                    <form id="reset-password-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="reset-code" class="form-label">Reset code</label>
+                            <input type="text" id="reset-code" class="otp-input"
+                                placeholder="000000" inputmode="numeric"
+                                pattern="[0-9]{6}" maxlength="6"
+                                autocomplete="one-time-code" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reset-password" class="form-label">New password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="reset-password" class="form-input"
+                                    minlength="8" autocomplete="new-password"
+                                    placeholder="Create a new password" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="reset-password">Show</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reset-confirm-password" class="form-label">
+                                Confirm new password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="reset-confirm-password" class="form-input"
+                                    autocomplete="new-password"
+                                    placeholder="Enter your new password again" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="reset-confirm-password">Show</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Reset password
+                        </button>
+                    </form>
+
+                    <button type="button" id="resend-reset-code" class="resend-code">
+                        Resend reset code
+                    </button>
+
+                    <p class="auth-switch">
+                        Remembered your password?
+                        <button type="button" id="reset-back-login">Login</button>
+                    </p>
+                </div>
+
             </div>
-          </div>
+
+
+            <!-- LOGGED-IN ACCOUNT DASHBOARD -->
+            <div id="account-dashboard" hidden>
+
+                <div class="auth-heading">
+                    <span class="auth-visual-tag">Account dashboard</span>
+                    <h2>My Account</h2>
+                    <p>Manage your personal information, security, and listings.</p>
+                </div>
+
+                <div class="account-dashboard-nav">
+                    <a href="index.html">Home</a>
+                    <a href="explore.html">Explore</a>
+                    <a href="post-property.html">Post Property</a>
+                </div>
+
+                <div class="account-tabs" role="tablist" aria-label="Account sections">
+                    <button type="button" class="account-tab active" id="profile-tab">My Account</button>
+                    <button type="button" class="account-tab" id="listings-tab">My Listings</button>
+                </div>
+
+                <div id="account-message" class="auth-message"
+                    role="alert" aria-live="polite" hidden></div>
+
+                <div id="profile-view">
+
+                <div class="account-profile-header">
+                    <div class="account-profile-avatar" id="profile-avatar">U</div>
+                    <div>
+                        <h3 id="profile-display-name">Your name</h3>
+                        <p id="profile-display-email">your@email.com</p>
+                    </div>
+                </div>
+
+                <div class="account-verification-status" id="account-verification-status">
+                    <span class="status-dot"></span>
+                    <span>Email verified</span>
+                </div>
+
+                <!-- PROFILE FORM -->
+                <div class="account-panel">
+                    <h3>Personal information</h3>
+                    <p class="account-panel-description">
+                        Update the contact details connected to your account.
+                    </p>
+
+                    <form id="profile-form" class="auth-form">
+
+                        <div class="form-group">
+                            <label for="profile-name" class="form-label">Full name</label>
+                            <input type="text" id="profile-name" class="form-input"
+                                minlength="2" maxlength="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-email" class="form-label">Email address</label>
+                            <input type="email" id="profile-email" class="form-input"
+                                readonly disabled>
+                            <span class="form-hint">
+                                Your verified email address cannot be changed here.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-phone" class="form-label">Phone number</label>
+                            <input type="tel" id="profile-phone" class="form-input"
+                                placeholder="+2519XXXXXXXX" required>
+                            <span class="form-hint">
+                                Use +251, then 9 or 7, then 8 digits. Spaces are ignored.
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-telegram" class="form-label">
+                                Telegram username
+                            </label>
+                            <input type="text" id="profile-telegram" class="form-input"
+                                placeholder="e.g. @yourusername">
+                            <span class="form-hint">
+                                Optional. Must start with @ and use 5 to 20 letters, numbers, or underscores.
+                            </span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+
+
+                <!-- CHANGE PASSWORD -->
+                <div class="account-panel">
+                    <h3>Change password</h3>
+                    <p class="account-panel-description">
+                        Choose a new password to keep your account secure.
+                    </p>
+
+                    <form id="password-form" class="auth-form">
+
+                        <div class="form-group">
+                            <label for="current-password" class="form-label">
+                                Current password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="current-password"
+                                    class="form-input" autocomplete="current-password" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="current-password">Show</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-password" class="form-label">New password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="new-password"
+                                    class="form-input" minlength="8"
+                                    autocomplete="new-password" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="new-password">Show</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-new-password" class="form-label">
+                                Confirm new password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirm-new-password"
+                                    class="form-input" autocomplete="new-password" required>
+                                <button type="button" class="password-toggle"
+                                    data-password-toggle="confirm-new-password">Show</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary auth-submit">
+                            Update Password
+                        </button>
+                    </form>
+                </div>
+
+                <div class="account-danger-zone">
+                    <h3>Danger Zone</h3>
+                    <p>
+                        Deleting your account is permanent. Your profile, listings,
+                        and uploaded property images will be removed and cannot be recovered.
+                    </p>
+                    <button type="button" id="open-delete-account"
+                        class="btn btn-outline btn-full account-delete-account">
+                        Delete Account
+                    </button>
+                </div>
+
+                <button type="button" id="account-logout"
+                    class="btn btn-outline btn-full account-logout">
+                    Log Out
+                </button>
+
+                <a href="index.html" class="account-home-link">
+                    Return to homepage
+                </a>
+
+                </div>
+
+                <div id="listings-view" hidden>
+                    <div class="listings-header">
+                        <div>
+                            <h3>My Listings</h3>
+                            <p id="listings-count">Manage the properties you have published.</p>
+                        </div>
+                        <a href="post-property.html" class="btn btn-primary">Post Property</a>
+                    </div>
+
+                    <div id="listings-loading" class="listings-status">Loading your listings...</div>
+                    <div id="listings-empty" class="listings-status" hidden>
+                        <p>You have not published any properties yet.</p>
+                        <a href="post-property.html" class="btn btn-outline">Post your first property</a>
+                    </div>
+                    <div id="listings-error" class="listings-status" hidden>
+                        <p>We couldn't load your listings.</p>
+                        <button type="button" class="btn btn-primary" id="retry-listings">Try again</button>
+                    </div>
+                    <div id="listings-grid" class="listings-grid"></div>
+                </div>
+
+            </div>
+
         </div>
-      </section>
-    </main>
+    </section>
 
-    <div id="delete-account-modal" class="delete-account-modal" hidden>
-      <div
-        class="delete-account-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="delete-account-title"
-        aria-describedby="delete-account-description"
-      >
+</main>
+
+<div id="delete-account-modal" class="delete-account-modal" hidden>
+    <div class="delete-account-dialog" role="dialog" aria-modal="true"
+        aria-labelledby="delete-account-title" aria-describedby="delete-account-description">
         <h3 id="delete-account-title">Delete your BetLink account?</h3>
         <p id="delete-account-description">
-          This action is permanent. Your account, listings, and property images
-          will be deleted. Enter your current password to confirm.
+            This action is permanent. Your account, listings, and property images
+            will be deleted. Enter your current password to confirm.
         </p>
 
-        <div
-          id="delete-account-message"
-          class="auth-message"
-          role="alert"
-          aria-live="polite"
-          hidden
-        ></div>
+        <div id="delete-account-message" class="auth-message"
+            role="alert" aria-live="polite" hidden></div>
 
         <form id="delete-account-form" class="auth-form">
-          <div class="form-group">
-            <label for="delete-account-password" class="form-label">
-              Current password
-            </label>
-            <div class="password-wrapper">
-              <input
-                type="password"
-                id="delete-account-password"
-                class="form-input"
-                autocomplete="current-password"
-                required
-              />
-              <button
-                type="button"
-                class="password-toggle"
-                data-password-toggle="delete-account-password"
-              >
-                Show
-              </button>
+            <div class="form-group">
+                <label for="delete-account-password" class="form-label">
+                    Current password
+                </label>
+                <div class="password-wrapper">
+                    <input type="password" id="delete-account-password"
+                        class="form-input" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle"
+                        data-password-toggle="delete-account-password">Show</button>
+                </div>
             </div>
-          </div>
 
-          <div class="delete-account-actions">
-            <button
-              type="button"
-              id="cancel-delete-account"
-              class="btn btn-outline"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              id="confirm-delete-account"
-              class="btn account-delete-confirm"
-            >
-              Permanently Delete Account
-            </button>
-          </div>
+            <div class="delete-account-actions">
+                <button type="button" id="cancel-delete-account" class="btn btn-outline">
+                    Cancel
+                </button>
+                <button type="submit" id="confirm-delete-account"
+                    class="btn account-delete-confirm">
+                    Permanently Delete Account
+                </button>
+            </div>
         </form>
-      </div>
     </div>
+</div>
 
-    <script src="js/main.js"></script>
-    <script src="js/account.js"></script>
-  </body>
+<script src="js/main.js"></script>
+<script src="js/account.js"></script>
+
+</body>
 </html>

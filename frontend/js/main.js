@@ -30,6 +30,9 @@ async function createNavbar() {
                 <a href="index.html" class="navbar-link">Home</a>
                 <a href="explore.html" class="navbar-link">Explore</a>
                 <a href="index.html#about" class="navbar-link">About</a>
+                <a href="post-property.html" class="navbar-link navbar-link-post" hidden>
+                    Post Property
+                </a>
             </div>
 
             <div class="navbar-actions" id="navbarActions">
@@ -160,6 +163,12 @@ async function updateNavbarAuthentication() {
 }
 
 function showLoggedOutNavbar(actions) {
+    const postLink = document.querySelector(".navbar-link-post");
+
+    if (postLink) {
+        postLink.hidden = true;
+    }
+
     actions.innerHTML = `
         <a href="account.html" class="btn btn-outline navbar-login">
             Login
@@ -168,10 +177,25 @@ function showLoggedOutNavbar(actions) {
 }
 
 function showLoggedInNavbar(actions, user) {
+    const postLink = document.querySelector(".navbar-link-post");
+
+    if (postLink) {
+        postLink.hidden = Boolean(user.isAdmin);
+    }
+
+    const accountHref = user.isAdmin ? "admin.html" : "account.html";
+    const postButton = user.isAdmin
+        ? `<a href="admin.html" class="btn btn-primary navbar-post">
+            <span class="navbar-post-full">Admin</span>
+            <span class="navbar-post-short">Admin</span>
+        </a>`
+        : `<a href="post-property.html" class="btn btn-primary navbar-post">
+            <span class="navbar-post-full">Post Property</span>
+            <span class="navbar-post-short">Post</span>
+        </a>`;
+
     actions.innerHTML = `
-        <a href="post-property.html" class="btn btn-primary navbar-post">
-            Post Property
-        </a>
+        ${postButton}
 
         <div class="account-dropdown">
             <button class="account-dropdown-toggle" id="accountDropdownToggle"
@@ -183,8 +207,8 @@ function showLoggedInNavbar(actions, user) {
 
             <div class="account-dropdown-menu" id="accountDropdownMenu">
                 <p class="dropdown-user-name"></p>
-                <a href="account.html">My Account</a>
-                <a href="account.html#listings">My Listings</a>
+                <a href="${accountHref}">${user.isAdmin ? "Admin Dashboard" : "My Account"}</a>
+                ${user.isAdmin ? "" : `<a href="account.html#listings">My Listings</a>`}
                 <button type="button" id="logoutButton">Log Out</button>
             </div>
         </div>
@@ -195,7 +219,9 @@ function showLoggedInNavbar(actions, user) {
 
     actions.querySelector(".dropdown-user-name").textContent = name;
     actions.querySelector(".account-avatar").textContent = firstLetter;
-    actions.querySelector(".account-name").textContent = name.split(" ")[0];
+    actions.querySelector(".account-name").textContent = user.isAdmin
+        ? "Admin"
+        : name.split(" ")[0];
 
     const dropdownToggle = document.getElementById("accountDropdownToggle");
     const dropdownMenu = document.getElementById("accountDropdownMenu");

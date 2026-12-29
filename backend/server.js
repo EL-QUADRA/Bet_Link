@@ -9,6 +9,7 @@ require("dotenv").config({
 const pool = require("./config/database");
 const authRoutes = require("./routes/auth");
 const propertyRoutes = require("./routes/properties");
+const adminRoutes = require("./routes/admin");
 const session = require("express-session");
 const MySQLStore = require("express-mysql-session")(session);
 
@@ -38,11 +39,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
 // Property routes
 app.use("/api/properties", propertyRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "../frontend")));
 
- // Serve uploaded property images
+// Serve uploaded property images
  app.use(
     "/uploads",
     express.static(path.join(__dirname, "uploads"))
